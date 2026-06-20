@@ -1,14 +1,15 @@
-import mongoose, { Schema, model, models } from "mongoose";
+import mongoose, { Schema, models, model } from "mongoose";
 
 const ExperienceSchema = new Schema(
   {
-    companyName: String,
-    role: String,
-    description: String,
-    proofImageUrl: String,
-    skillsLearned: [String]
+    companyName: { type: String, default: "" },
+    role: { type: String, default: "" },
+    description: { type: String, default: "" },
+    proofImageUrl: { type: String, default: "" },
+    skillsLearned: [{ type: String }]
   },
   { timestamps: true }
 );
 
-export default models.Experience || model("Experience", ExperienceSchema);
+const Experience = models.Experience || model("Experience", ExperienceSchema);
+export default Experience;

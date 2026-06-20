@@ -1,12 +1,17 @@
-import mongoose, { Schema, model, models } from "mongoose";
+import mongoose, { Schema, models, model } from "mongoose";
 
 const JournalSchema = new Schema(
   {
-    title: String,
-    entry: String,
-    type: { type: String, enum: ["certificate", "career", "project", "experience", "skill"] }
+    title: { type: String, default: "" },
+    entry: { type: String, default: "" },
+    type: {
+      type: String,
+      enum: ["certificate", "career", "project", "experience", "skill"],
+      default: "project"
+    }
   },
   { timestamps: true }
 );
 
-export default models.Journal || model("Journal", JournalSchema);
+const Journal = models.Journal || model("Journal", JournalSchema);
+export default Journal;

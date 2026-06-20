@@ -1,11 +1,16 @@
-import mongoose, { Schema, model, models } from "mongoose";
+import mongoose, { Schema, models, model } from "mongoose";
 
 const SkillSchema = new Schema(
   {
-    name: String,
-    category: { type: String, enum: ["technical", "soft"] }
+    name: { type: String, default: "" },
+    category: {
+      type: String,
+      enum: ["technical", "soft"],
+      default: "technical"
+    }
   },
   { timestamps: true }
 );
 
-export default models.Skill || model("Skill", SkillSchema);
+const Skill = models.Skill || model("Skill", SkillSchema);
+export default Skill;

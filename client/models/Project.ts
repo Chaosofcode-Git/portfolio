@@ -1,13 +1,14 @@
-import mongoose, { Schema, model, models } from "mongoose";
+import mongoose, { Schema, models, model } from "mongoose";
 
 const ProjectSchema = new Schema(
   {
-    projectName: String,
-    projectLink: String,
-    features: [String],
-    toolsUsed: [String]
+    projectName: { type: String, default: "" },
+    projectLink: { type: String, default: "" },
+    features: [{ type: String }],
+    toolsUsed: [{ type: String }]
   },
   { timestamps: true }
 );
 
-export default models.Project || model("Project", ProjectSchema);
+const Project = models.Project || model("Project", ProjectSchema);
+export default Project;

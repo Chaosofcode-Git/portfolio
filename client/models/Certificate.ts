@@ -1,14 +1,15 @@
-import mongoose, { Schema, model, models } from "mongoose";
+import mongoose, { Schema, models, model } from "mongoose";
 
 const CertificateSchema = new Schema(
   {
-    organizationName: String,
-    certificateName: String,
-    credentialLink: String,
-    journalNote: String,
-    proofImageUrl: String
+    organizationName: { type: String, default: "" },
+    certificateName: { type: String, default: "" },
+    credentialLink: { type: String, default: "" },
+    journalNote: { type: String, default: "" },
+    proofImageUrl: { type: String, default: "" }
   },
   { timestamps: true }
 );
 
-export default models.Certificate || model("Certificate", CertificateSchema);
+const Certificate = models.Certificate || model("Certificate", CertificateSchema);
+export default Certificate;

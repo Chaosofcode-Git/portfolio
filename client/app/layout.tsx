@@ -1,21 +1,12 @@
+import type { ReactNode } from "react";
 import "./globals.css";
-import { Toaster } from "sonner";
+import Providers from "./providers";
 
-export const metadata = {
-  title: "Personal Portfolio Management",
-  description: "Private editable portfolio with public pages"
-};
-
-export default function RootLayout({
-  children
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        {children}
-        <Toaster richColors position="top-right" />
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
