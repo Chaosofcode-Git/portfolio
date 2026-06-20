@@ -46,3 +46,9 @@ Thumbs.db
 
 # misc
 *.pem
+node_modules/
+client/node_modules/
+.next/
+client/.next/
+.env.local
+client/.env.local
